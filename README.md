@@ -64,12 +64,7 @@ Click the thumbnail below to watch the full **8:32 presentation & demo video** (
   <img src="assets/figure1_overview.png" alt="Overview of Agent-Guided Ensemble Planning" width="100%">
 </div>
 
-Autonomous driving is inherently multimodal, yet a vehicle can only execute one plan. Our solution separates trajectory extraction into two complementary problems — **average within a mode, and choose across modes**:
-
-1. **Sample Averaging Removes Greedy Bias** — Built on the 10B vision-language backbone of Alpamayo 1.5 with DriveMA's verifiable meta-action format, averaging 64 stochastic samples yields the minimum-Bayes-risk plan under squared error, lifting test NPS from `0.7845` (greedy) to `0.8014`.
-2. **Diverse Five-Model VLA Ensemble** — Pooling `5 × 64 = 320` plans across five models diversified by training recipe and lineage (`Joint`, `AD-Pretrain`, `Object` LoRA, `RL` via GRPO with leave-one-out mean reward, and `WOD-init`) cancels correlated errors and raises test NPS to `0.8228`.
-3. **Agentic Mode Selection on High-Divergence Clips** — When samples split across incompatible maneuvers (e.g., turning left vs. right around a closed lane), the ensemble mean steers into the gap between modes. A label-free geometric divergence score $\delta = \min_k \frac{1}{5}\sum_t \|s_{k,t} - \bar{p}_t\|$ flags the most divergent clips and hands candidate modes to a tool-using coding agent, which inspects all 8 cameras across past frames via Python visualization tools to select the right maneuver — raising test NPS to **`0.8292`**.
-4. **Scaled Scene Reasoning (VQA)** — Expanding weak question categories across **1,024,611 QA pairs** (43 types, 9,888 clips) from the WOD-E2E checkpoint lifts test scene reasoning from `0.7007` to **`0.8373`**.
+Autonomous driving is inherently multimodal, yet a vehicle can only execute one plan. Our solution separates trajectory extraction into two complementary problems — **average within a mode, and choose across modes**.
 
 ## Challenge Results
 
