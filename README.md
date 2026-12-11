@@ -80,18 +80,6 @@ Autonomous driving is inherently multimodal, yet a vehicle can only execute one 
 | 6 | NYCU_CSSP917_Lab | 0.7444 | 0.7455 | 0.7410 |
 | — | Baseline (nuVLA + Qwen3.5-4B SFT) | 0.6952 | 0.7294 | 0.5923 |
 
-### Test Planning Progression by Component
-
-| Planner | Test NPS |
-| :--- | :---: |
-| Joint, greedy decoding | 0.7845 |
-| Joint, mean of 64 samples | 0.8014 |
-| + AD-Pretrain; + RL | 0.8164; 0.8175 |
-| + Object, + WOD-init (with validation fine-tuning) | 0.8199 |
-| Object at double weight | 0.8228 |
-| + Agentic mode selection on top 120 clips | 0.8259 |
-| **+ Agentic mode selection on top 480 clips** | **0.8292** |
-
 ### Qualitative Examples
 
 <div align="center">
